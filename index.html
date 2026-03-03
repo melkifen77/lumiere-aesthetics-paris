@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Consultation offerte — Lumière Aesthetics · Paris 8e</title>
+  <meta name="description" content="Consultation de première visite offerte chez Lumière Aesthetics, Paris 8e. Sans engagement. Botox, lèvres, injections par médecin diplômé.">
+  <meta name="robots" content="noindex, nofollow">
+  <style>
+    /* ── Reset ──────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+
+    /* ── Design tokens ──────────────────────────────────────── */
+    :root {
+      --bg:         #F8F7F4;
+      --surface:    #FFFFFF;
+      --text:       #1A1A1A;
+      --muted:      #6B6B6B;
+      --light:      #9A9A9A;
+      --gold:       #B5945A;
+      --border:     #E6E2D9;
+      --border-dark:#D0CBBf;
+      --btn:        #1A1A1A;
+      --btn-text:   #FFFFFF;
+      --radius:     10px;
+      --font:       -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    /* ── Base ───────────────────────────────────────────────── */
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100dvh;
+    }
+
+    /* ── Layout wrapper ─────────────────────────────────────── */
+    .page {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 0 20px 60px;
+    }
+
+    /* ── Clinic header ──────────────────────────────────────── */
+    .clinic-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 0 0;
+      gap: 8px;
+    }
+    .clinic-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+    .clinic-name {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ── Hero ───────────────────────────────────────────────── */
+    .hero {
+      padding: 32px 0 28px;
+      text-align: center;
+    }
+    .offer-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      border-radius: 20px;
+      padding: 5px 14px;
+      margin-bottom: 22px;
+    }
+    .hero h1 {
+      font-size: 30px;
+      font-weight: 300;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+    .hero h1 strong {
+      font-weight: 600;
+    }
+    .hero-sub {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 28px;
+    }
+    .hero-sub span {
+      display: inline-block;
+      margin: 0 6px;
+      color: var(--border-dark);
+    }
+
+    /* ── CTA Button ─────────────────────────────────────────── */
+    .btn-primary {
+      display: block;
+      width: 100%;
+      background: var(--btn);
+      color: var(--btn-text);
+      font-family: var(--font);
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      text-align: center;
+      padding: 17px 24px;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity 0.15s ease;
+      -webkit-appearance: none;
+    }
+    .btn-primary:hover { opacity: 0.85; }
+    .btn-primary:active { opacity: 0.7; }
+
+    .btn-arrow {
+      margin-left: 6px;
+      opacity: 0.7;
+    }
+
+    /* ── No-pressure line ───────────────────────────────────── */
+    .no-pressure {
+      text-align: center;
+      font-size: 12px;
+      color: var(--light);
+      margin-top: 12px;
+    }
+
+    /* ── Divider ────────────────────────────────────────────── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 32px 0;
+    }
+    .divider-gold {
+      width: 32px;
+      border-top: 1.5px solid var(--gold);
+      margin: 28px auto;
+    }
+
+    /* ── Trust bar ──────────────────────────────────────────── */
+    .trust-bar {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+    }
+    .trust-item {
+      flex: 1;
+      text-align: center;
+      padding: 0 8px;
+    }
+    .trust-item + .trust-item {
+      border-left: 1px solid var(--border);
+    }
+    .trust-value {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.2;
+    }
+    .trust-label {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.3;
+    }
+    .stars {
+      color: var(--gold);
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+
+    /* ── Reassurance ────────────────────────────────────────── */
+    .reassurance {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .reassurance-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .reassurance-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 15px;
+      margin-top: 1px;
+    }
+    .reassurance-text h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+    .reassurance-text p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* ── Section label ──────────────────────────────────────── */
+    .section-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    /* ── Booking form card ──────────────────────────────────── */
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 24px;
+    }
+    .form-card h2 {
+      font-size: 19px;
+      font-weight: 500;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+    .form-card .form-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 24px;
+      line-height: 1.45;
+    }
+
+    /* ── Form fields ────────────────────────────────────────── */
+    .field {
+      margin-bottom: 14px;
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 7px;
+      text-transform: uppercase;
+    }
+    .field input,
+    .field select {
+      width: 100%;
+      font-family: var(--font);
+      font-size: 15px;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 13px 14px;
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+      transition: border-color 0.15s ease;
+    }
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--text);
+    }
+    .field input::placeholder { color: var(--light); }
+
+    /* Custom select arrow */
+    .select-wrap {
+      position: relative;
+    }
+    .select-wrap::after {
+      content: '';
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 0;
+      height: 0;
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-top: 5px solid var(--muted);
+      pointer-events: none;
+    }
+
+    /* ── Submit button ──────────────────────────────────────── */
+    .btn-submit {
+      margin-top: 20px;
+      background: var(--btn);
+      color: var(--btn-text);
+      font-family: var(--font);
+      font-size: 15px;
+      font-weight: 500;
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+      letter-spacing: 0.01em;
+    }
+    .btn-submit:hover { opacity: 0.85; }
+
+    /* ── Micro-copy ─────────────────────────────────────────── */
+    .micro-copy {
+      text-align: center;
+      margin-top: 14px;
+    }
+    .micro-copy p {
+      font-size: 12px;
+      color: var(--light);
+      line-height: 1.6;
+    }
+    .micro-copy .check {
+      color: var(--gold);
+      margin-right: 4px;
+    }
+
+    /* ── Guarantee strip ────────────────────────────────────── */
+    .guarantee-strip {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .guarantee-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .guarantee-item .g-icon {
+      font-size: 13px;
+    }
+
+    /* ── Footer ─────────────────────────────────────────────── */
+    .footer {
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .footer-clinic {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .footer-legal {
+      font-size: 11px;
+      color: var(--light);
+      line-height: 1.55;
+    }
+
+    /* ── Smooth scroll ──────────────────────────────────────── */
+    html { scroll-behavior: smooth; }
+
+    /* ── Fade-in on load ────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .page { animation: fadeUp 0.45s ease both; }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- ── Clinic header ─────────────────────────────────── -->
+    <header class="clinic-header">
+      <div class="clinic-dot"></div>
+      <span class="clinic-name">Lumière Aesthetics · Paris 8<sup>e</sup></span>
+      <div class="clinic-dot"></div>
+    </header>
+
+    <!-- ── Hero ──────────────────────────────────────────── -->
+    <section class="hero">
+      <div class="offer-badge">Offre de bienvenue</div>
+      <h1>Votre consultation de<br><strong>première visite, offerte.</strong></h1>
+      <p class="hero-sub">
+        Sans engagement
+        <span>·</span>
+        Paris 8<sup>e</sup>
+        <span>·</span>
+        Réponse sous 2h
+      </p>
+      <a href="#reservation" class="btn-primary">
+        Réserver ma consultation <span class="btn-arrow">→</span>
+      </a>
+      <p class="no-pressure">Aucune carte requise · Aucun traitement obligatoire</p>
+    </section>
+
+    <hr class="divider">
+
+    <!-- ── Trust bar ─────────────────────────────────────── -->
+    <div class="trust-bar">
+      <div class="trust-item">
+        <div class="trust-value">
+          <span class="stars">★★★★★</span>
+        </div>
+        <div class="trust-label">4,9 / 5<br>340 avis vérifiés</div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-value">1 200<span style="font-size:13px;font-weight:400">+</span></div>
+        <div class="trust-label">patientes<br>accompagnées</div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-value">87<span style="font-size:13px;font-weight:400">%</span></div>
+        <div class="trust-label">renouvellent<br>sous 6 mois</div>
+      </div>
+    </div>
+
+    <div class="divider-gold"></div>
+
+    <!-- ── Reassurance ────────────────────────────────────── -->
+    <div class="reassurance">
+
+      <div class="reassurance-item">
+        <div class="reassurance-icon">◌</div>
+        <div class="reassurance-text">
+          <h3>Un résultat naturel, pas revu</h3>
+          <p>Notre approche : micro-dosage précis, résultat imperceptible. L'objectif est que personne ne remarque — sauf vous.</p>
+        </div>
+      </div>
+
+      <div class="reassurance-item">
+        <div class="reassurance-icon">◷</div>
+        <div class="reassurance-text">
+          <h3>30 minutes, reprise immédiate</h3>
+          <p>La séance s'intègre dans votre journée. Aucune éviction sociale, aucune marque visible. Travail ou rendez-vous le même soir.</p>
+        </div>
+      </div>
+
+      <div class="reassurance-item">
+        <div class="reassurance-icon">✦</div>
+        <div class="reassurance-text">
+          <h3>Médecin diplômé, protocole strict</h3>
+          <p>Toutes les injections sont réalisées par un médecin spécialisé. Produits certifiés CE. Votre sécurité prime sur tout.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <hr class="divider">
+
+    <!-- ── Booking form ───────────────────────────────────── -->
+    <div id="reservation">
+      <p class="section-label">Réserver ma consultation</p>
+
+      <div class="form-card">
+        <h2>Votre créneau,<br>offert.</h2>
+        <p class="form-sub">
+          Remplissez ce formulaire. Nous vous confirmons votre créneau
+          par SMS sous 2 heures.
+        </p>
+
+        <form
+          action="https://formspree.io/f/REPLACE_WITH_YOUR_FORM_ID"
+          method="POST"
+          id="booking-form"
+        >
+          <div class="field">
+            <label for="prenom">Prénom</label>
+            <input
+              type="text"
+              id="prenom"
+              name="prenom"
+              placeholder="Marie"
+              autocomplete="given-name"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="telephone">Téléphone</label>
+            <input
+              type="tel"
+              id="telephone"
+              name="telephone"
+              placeholder="06 00 00 00 00"
+              autocomplete="tel"
+              required
+            >
+          </div>
+
+          <div class="field">
+            <label for="creneau">Créneau souhaité</label>
+            <div class="select-wrap">
+              <select id="creneau" name="creneau" required>
+                <option value="" disabled selected>Choisir une période</option>
+                <option value="cette_semaine">Cette semaine (sous 5 jours)</option>
+                <option value="semaine_prochaine">La semaine prochaine</option>
+                <option value="dans_2_3_semaines">Dans 2–3 semaines</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-submit">
+            Confirmer ma demande →
+          </button>
+        </form>
+
+        <div class="micro-copy">
+          <p>
+            <span class="check">✓</span>Confirmation SMS sous 2h
+            &nbsp;·&nbsp;
+            <span class="check">✓</span>Sans engagement
+            &nbsp;·&nbsp;
+            <span class="check">✓</span>Aucune carte requise
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider" style="margin-top:32px">
+
+    <!-- ── Guarantee strip ───────────────────────────────── -->
+    <div class="guarantee-strip">
+      <div class="guarantee-item">
+        <span class="g-icon">🔒</span>
+        <span>Données confidentielles</span>
+      </div>
+      <div class="guarantee-item">
+        <span class="g-icon">📍</span>
+        <span>Paris 8<sup>e</sup> — accès facile</span>
+      </div>
+      <div class="guarantee-item">
+        <span class="g-icon">📲</span>
+        <span>SMS de confirmation</span>
+      </div>
+    </div>
+
+    <!-- ── Footer ─────────────────────────────────────────── -->
+    <footer class="footer">
+      <p class="footer-clinic">Lumière Aesthetics · Paris 8<sup>e</sup></p>
+      <p class="footer-legal">
+        Cette offre est réservée aux nouvelles patientes, dans la limite des disponibilités.
+        Les séances sont réalisées par un médecin diplômé en médecine esthétique.
+        La consultation de première visite est offerte et ne constitue pas un engagement de traitement.
+        <br><br>
+        © 2025 Lumière Aesthetics ·
+        <a href="#" style="color:var(--light);text-decoration:none;">Mentions légales</a> ·
+        <a href="#" style="color:var(--light);text-decoration:none;">Politique de confidentialité</a>
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    // Smooth scroll anchor
+    document.querySelector('.btn-primary').addEventListener('click', function(e) {
+      const target = document.getElementById('reservation');
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+
+    // Form submission feedback
+    const form = document.getElementById('booking-form');
+    form.addEventListener('submit', function(e) {
+      const btn = form.querySelector('.btn-submit');
+      btn.textContent = 'Envoi en cours…';
+      btn.disabled = true;
+    });
+  </script>
+</body>
+</html>
